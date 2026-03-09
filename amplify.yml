@@ -1,0 +1,27 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Starting Amplify deployment for Najah app..."
+        - npm install
+    build:
+      commands:
+        - echo "Building static site..."
+        - npm run build
+    postBuild:
+      commands:
+        - echo "Build completed successfully!"
+  artifacts:
+    baseDirectory: ./
+    files:
+      - '**/*'
+    discard-paths: no
+  cache:
+    paths:
+      - node_modules/**/*
+  customHeaders:
+    - pattern: '**'
+      headers:
+        - key: 'Cache-Control'
+          value: 'max-age=3600'
